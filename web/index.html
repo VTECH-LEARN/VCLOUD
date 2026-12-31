@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VCloud — Personal storage</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<main id="login" class="login-screen" hidden>
+  <section class="login-card">
+    <div class="brand"><span class="brand-mark">V</span><span>VCloud</span></div>
+    <h1>Your files.<br>Your cloud.</h1>
+    <p>Sign in to access your personal storage.</p>
+    <form id="login-form">
+      <label for="username">Username</label><input id="username" name="username" autocomplete="username" required>
+      <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button class="primary" id="sign-in">Sign in</button>
+      <p id="login-error" class="error" role="alert"></p>
+    </form>
+    <small>Self-hosted · No cloud storage provider</small>
+  </section>
+  <section class="login-art" aria-hidden="true"><div class="orb"><div class="orb-inner">V</div></div><div class="orbit"></div><div class="orbit second"></div></section>
+</main>
+<main id="app" hidden>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">V</span><span>VCloud</span></div>
+    <button id="home" class="nav selected"><span class="nav-icon">⌂</span> My files</button>
+    <button id="photos" class="nav"><span class="nav-icon">▧</span> Images</button>
+    <button id="videos" class="nav"><span class="nav-icon">▷</span> Videos</button>
+    <div class="side-bottom">
+      <div class="storage-title">Disk capacity</div><div class="meter"><div id="meter-fill"></div></div>
+      <p id="storage-text" class="subtle">Loading…</p><p class="tiny">Whole disk usage</p>
+      <button id="logout" class="nav"><span class="nav-icon">↗</span> Sign out</button>
+    </div>
+  </aside>
+  <section class="workspace">
+    <header class="topbar">
+      <div class="mobile-brand"><span class="brand-mark">V</span> VCloud</div>
+      <div class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search this folder" aria-label="Search this folder"></div>
+      <div class="user"><span class="connection-dot"></span><span id="username-display"></span><button id="mobile-logout" class="icon-button" aria-label="Sign out">↗</button></div>
+    </header>
+    <div class="content">
+      <div class="heading"><div><p class="eyebrow">PERSONAL STORAGE</p><h1 id="page-title">My files</h1><div id="breadcrumb" class="breadcrumb"></div></div>
+        <div class="actions"><button id="new-folder" class="secondary">+ Folder</button><button id="upload" class="primary">↑ Upload</button><input type="file" id="file-input" multiple hidden></div></div>
+      <section class="summary"><div><span class="summary-icon">▤</span><div><strong id="file-count">—</strong><small>Files in folder</small></div></div><div><span class="summary-icon">▱</span><div><strong id="folder-count">—</strong><small>Folders</small></div></div><div><span class="summary-icon">◉</span><div><strong id="free-space">—</strong><small>Disk space free</small></div></div></section>
+      <div class="toolbar"><div id="filter-label">All files</div><div class="toolbar-right"><button id="refresh" class="icon-button" title="Refresh" aria-label="Refresh">↻</button><button id="view-list" class="icon-button active" title="List view" aria-label="List view">☰</button><button id="view-grid" class="icon-button" title="Grid view" aria-label="Grid view">▦</button></div></div>
+      <div id="upload-panel" class="upload-panel" hidden><div><strong id="upload-name"></strong><span id="upload-pct"></span></div><progress id="upload-progress" max="100" value="0"></progress></div>
+      <div id="notice" role="status" hidden></div>
+      <div id="files" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+<dialog id="input-dialog">
+  <form id="input-form"><h2 id="input-title"></h2><label for="item-name">Name</label><input id="item-name" required maxlength="255"><p id="input-error" class="error"></p><div class="dialog-actions"><button type="button" class="secondary" id="input-cancel">Cancel</button><button class="primary" id="input-confirm">Save</button></div></form>
+</dialog>
+<dialog id="delete-dialog"><h2>Delete item?</h2><p id="delete-text"></p><p class="subtle">This permanently removes the item. Only empty folders can be deleted.</p><p id="delete-error" class="error"></p><div class="dialog-actions"><button class="secondary" id="delete-cancel">Cancel</button><button class="danger" id="delete-confirm">Delete permanently</button></div></dialog>
+<dialog id="preview-dialog" class="preview-dialog"><div class="preview-header"><h2 id="preview-title"></h2><button id="preview-close" class="icon-button" aria-label="Close preview">×</button></div><div id="preview-content"></div><div class="dialog-actions"><a id="preview-download" class="primary" download>Download</a></div></dialog>
+</body>
+</html>

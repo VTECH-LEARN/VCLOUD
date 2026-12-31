@@ -1,0 +1,47 @@
+# Local VCloud state and private storage
+.vcloud/
+.vcloud-*/
+config.json
+VCloudFiles/
+VCloudTest/
+data/
+storage/
+shared/
+.vcloud-upload-*
+.env
+.env.*
+!.env.example
+
+# Certificates, private keys, and WireGuard profiles
+tls/
+tls-*/
+vnet-private/
+.vnet-private/
+*.key
+*.crt
+*.cer
+*.pem
+*.csr
+*.srl
+*.cnf
+*.der
+*.p12
+*.pfx
+*.conf
+*.mobileconfig
+
+# Python, editor and OS files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Local packages and logs
+*.zip
+*.tar.gz
+*.log
